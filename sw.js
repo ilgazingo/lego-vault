@@ -1,4 +1,4 @@
-const CACHE = 'vault-7bcfcdf018';
+const CACHE = 'vault-48959cef07';
 const SHELL = ['./', './index.html', './app.js', './app.css', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('vault-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
